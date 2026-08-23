@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@keyframes links-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes links-icon-fly {
+  from { transform: translate(-2px, 2px) rotate(3deg) scale(0.96); }
+  to { transform: translate(4px, -4px) rotate(-6deg) scale(1.08); }
+}
+
+@keyframes links-icon-pop {
+  from { transform: scale(0.94); filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.2)); }
+  to { transform: scale(1.15); filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.75)); }
+}
+
+@keyframes links-icon-sway {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(12deg) scale(1.08); }
+  75% { transform: rotate(-12deg) scale(1.08); }
+}
+
+@keyframes links-icon-float {
+  from { transform: translateY(2px) rotate(-5deg) scale(0.98); filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.25)); }
+  to { transform: translateY(-4px) rotate(5deg) scale(1.1); filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.75)); }
+}
+
+@keyframes links-icon-surge {
+  from { transform: translate(-2px, 3px) scale(0.96); }
+  to { transform: translate(2px, -3px) scale(1.12); filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.7)); }
+}
+
+@keyframes links-icon-breathe {
+  from { transform: scale(0.95); filter: drop-shadow(0 0 2px rgba(167, 139, 250, 0.2)); }
+  to { transform: scale(1.12); filter: drop-shadow(0 0 9px rgba(167, 139, 250, 0.75)); }
+}
+
+@theme {
+  /* Premium Typography & Fonts */
+  --font-heading: var(--font-playfair), serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  /* Luxury Obsidian & Gold Color Palette */
+  --color-bg-primary: #050506;
+  --color-bg-secondary: #0c0c0e;
+  --color-bg-tertiary: #131316;
+  --color-surface: #1a1a1f;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a9a9b2;
+  --color-text-muted: #6b6b75;
+  
+  /* Gold Accents - Metallic & Champagne shades */
+  --color-gold: #c5a059;
+  --color-gold-light: #ebd2a3;
+  --color-gold-dark: #8c6a30;
+  
+  /* System colors adjusted to look premium */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  /* Custom Glow Animations & Timings */
+  --animate-pulse-gold: pulse-gold 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-scroll-left: scroll-left 45s linear infinite;
+  --animate-scroll-right: scroll-right 45s linear infinite;
+  
+  /* Custom Box Shadows */
+  --shadow-gold: 0 10px 40px -10px rgba(197, 160, 89, 0.15), 0 1px 3px rgba(197, 160, 89, 0.05);
+
+  @keyframes pulse-gold {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 20px rgba(197, 160, 89, 0.45);
+    }
+    50% {
+      opacity: 0.65;
+      transform: scale(0.96);
+      box-shadow: 0 0 10px rgba(197, 160, 89, 0.15);
+    }
+  }
+
+  @keyframes scroll-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes scroll-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Luxury Global Base Rules
+   ═══════════════════════════════════════════ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(197, 160, 89, 0.25);
+    color: #ffffff;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Custom Luxury Scrollbar
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.25);
+  border-radius: 9999px;
+  border: 2px solid var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 89, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   Premium Design Utilities
+   ═══════════════════════════════════════════ */
+
+/* Smooth Glassmorphism Cards */
+.glass {
+  background: rgba(12, 12, 14, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* High-strength blur for fixed header and modal backgrounds */
+.glass-strong {
+  background: rgba(5, 5, 6, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.12);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Luxury Metallic Gold Text Gradient */
+.gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #ebd2a3 0%,
+    #c5a059 45%,
+    #a27e3e 85%,
+    #8c6a30 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+/* Metallic Gold Background Gradient */
+.gold-gradient-bg {
+  background: linear-gradient(
+    135deg,
+    #ebd2a3 0%,
+    #c5a059 50%,
+    #8c6a30 100%
+  );
+  color: #050506;
+}
+
+/* Soft gold borders with glow transitions */
+.gold-border {
+  border: 1px solid rgba(197, 160, 89, 0.18);
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-border:hover {
+  border-color: rgba(197, 160, 89, 0.4);
+}
+
+/* Grid Pattern styling for subtle texturized background layers */
+.grid-pattern {
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(197, 160, 89, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.02) 1px, transparent 1px);
+  pointer-events: none;
+}
+
+/* Infinite Scrolling Marquee Hover States */
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+  cursor: pointer;
+}
+
