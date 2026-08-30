@@ -126,15 +126,15 @@ export function CustomCursor() {
         }}
         animate={{
           scale: isHovered ? 1.3 : 1,
-          borderColor: isHovered ? "rgba(197, 160, 89, 0.4)" : "rgba(255, 255, 255, 0.2)",
-          backgroundColor: isHovered ? "rgba(197, 160, 89, 0.06)" : "rgba(255, 255, 255, 0.04)",
+          borderColor: isHovered ? "rgba(168, 85, 247, 0.45)" : "rgba(255, 255, 255, 0.2)",
+          backgroundColor: isHovered ? "rgba(168, 85, 247, 0.07)" : "rgba(255, 255, 255, 0.04)",
         }}
         transition={{ type: "spring", stiffness: 150, damping: 20 }}
       />
 
       {/* Dot 1 (Leading Dot) */}
       <motion.div
-        className="fixed top-0 left-0 w-2.5 h-2.5 bg-gold rounded-full pointer-events-none z-[99999] -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-2.5 h-2.5 bg-purple-500 rounded-full pointer-events-none z-[99999] -translate-x-1/2 -translate-y-1/2"
         style={{
           x: d1X,
           y: d1Y,
@@ -147,28 +147,28 @@ export function CustomCursor() {
 
       {/* Dot 2 (Middle Dot) */}
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-gold/60 rounded-full pointer-events-none z-[99998] -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-2 h-2 bg-purple-500/60 rounded-full pointer-events-none z-[99998] -translate-x-1/2 -translate-y-1/2"
         style={{
           x: d2X,
           y: d2Y,
         }}
         animate={{
           scale: isHovered ? 1.5 : 1,
-          backgroundColor: isHovered ? "rgba(197, 160, 89, 0.8)" : "rgba(197, 160, 89, 0.6)",
+          backgroundColor: isHovered ? "rgba(168, 85, 247, 0.8)" : "rgba(168, 85, 247, 0.6)",
         }}
         transition={{ type: "spring", stiffness: 250, damping: 18 }}
       />
 
       {/* Dot 3 (Trailing Dot) */}
       <motion.div
-        className="fixed top-0 left-0 w-1.5 h-1.5 bg-gold/35 rounded-full pointer-events-none z-[99997] -translate-x-1/2 -translate-y-1/2"
+        className="fixed top-0 left-0 w-1.5 h-1.5 bg-purple-500/35 rounded-full pointer-events-none z-[99997] -translate-x-1/2 -translate-y-1/2"
         style={{
           x: d3X,
           y: d3Y,
         }}
         animate={{
           scale: isHovered ? 1.4 : 1,
-          backgroundColor: isHovered ? "rgba(197, 160, 89, 0.6)" : "rgba(197, 160, 89, 0.35)",
+          backgroundColor: isHovered ? "rgba(168, 85, 247, 0.6)" : "rgba(168, 85, 247, 0.35)",
         }}
         transition={{ type: "spring", stiffness: 200, damping: 16 }}
       />
